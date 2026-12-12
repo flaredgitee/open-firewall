@@ -14,14 +14,14 @@ jobs:
       - name: Build and upload
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
+          repo=$(basename "${GITHUB_REPOSITORY}")
           ver="${GITHUB_REF_NAME}"
+          dir="${repo}-${ver}-linux-amd64"
+          mkdir -p "${dir}"
           for cmd in ./cmd/*/; do
-            name=$(basename "$cmd")
-            dir="${name}-${ver}-linux-amd64"
             CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" \
-              -o "${dir}/${name}" "./cmd/${name}"
-            cp README.md LICENSE "${dir}/"
-            tar czf "${dir}.tar.gz" "${dir}"
-            rm -rf "${dir}"
+              -o "${dir}/$(basename "$cmd")" "$cmd"
           done
-          gh release create "$ver" --verify-tag --title "$ver" ./*.tar.gz
+          cp README.md LICENSE "${dir}/"
+          tar czf "${dir}.tar.gz" "${dir}"
+          gh release create "$ver" --verify-tag --title "$ver" "${dir}.tar.gz"
