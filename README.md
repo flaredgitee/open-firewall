@@ -6,8 +6,8 @@ dynamic IP survives ISP IP changes. One CLI per cloud vendor:
 
 | Binary | Cloud & product | API semantics |
 |---|---|---|
-| `open-firewall-tencent` | Tencent Cloud **Lighthouse** (`lhins-…` instances) | `DescribeFirewallRules` + `ModifyFirewallRules` — atomic full-ruleset replace |
-| `open-firewall-aliyun` | Alibaba Cloud **ECS** security groups (`sg-…`) | `DescribeSecurityGroupAttribute` / `AuthorizeSecurityGroup` / `RevokeSecurityGroup` / `ModifySecurityGroupRule` — incremental diff |
+| `open-firewall-tencent-lighthouse` | Tencent Cloud **Lighthouse** (`lhins-…` instances) | `DescribeFirewallRules` + `ModifyFirewallRules` — atomic full-ruleset replace |
+| `open-firewall-aliyun-ecs` | Alibaba Cloud **ECS** security groups (`sg-…`) | `DescribeSecurityGroupAttribute` / `AuthorizeSecurityGroup` / `RevokeSecurityGroup` / `ModifySecurityGroupRule` — incremental diff |
 
 > Product targeting note: the Alibaba variant deliberately targets **ECS**,
 > *not* Alibaba's lightweight Lighthouse-equivalent product (轻量应用服务器 /
